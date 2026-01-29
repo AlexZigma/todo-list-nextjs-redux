@@ -1,0 +1,61 @@
+@use "reset";
+
+:root {
+  --black: #1b1f2b;
+  --white: #ffffff;
+  --orange-200: #efa501;
+  --orange-100: #f8e6be;
+  --green-400: #286562;
+  --green-300: #3b7e7b;
+  --green-200: #627f7e;
+  --green-100: #e0f0e5;
+  --gray-300: #a6a6a6;
+  --gray-200: #d9dfdb;
+  --gray-100: #f1f3f2;
+  --beige-200: #f4f0e9;
+  --beige-100: #f9f7f4;
+
+  --header-section-height: 743px;
+  --nav-height: 88px;
+  --main-gap: 135px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin-bottom: 100px;
+}
+
+button,
+input,
+input::after {
+  cursor: pointer;
+}
+
+span {
+  word-break: break-all;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.container {
+  max-width: 500px;
+  padding-inline: 10px;
+  margin-inline: auto;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 9.6rem;
+  line-height: 1.1;
+}
+
+.pSmall {
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}

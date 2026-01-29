@@ -1,0 +1,9 @@
+.footer {
+  &Hints {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    margin-block: 30px;
+  }
+}

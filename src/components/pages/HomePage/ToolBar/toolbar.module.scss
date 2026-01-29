@@ -1,0 +1,90 @@
+@use "@/styles/mixins" as *;
+
+.toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 10px;
+  padding-block: 10px;
+
+  &Filter {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 1;
+
+    width: 100%;
+
+    @include mobile {
+      position: relative;
+      flex-basis: 100%;
+    }
+  }
+
+  &Button {
+    z-index: 10;
+    padding: 5px;
+
+    color: var(--green-400);
+    background-color: var(--green-100);
+    border-radius: 5px;
+
+    transition: background-color 300ms;
+
+    &:hover {
+      background-color: var(--gray-100);
+    }
+
+    &:active {
+      background-color: var(--gray-200);
+    }
+  }
+
+  &Count {
+    z-index: 10;
+  }
+}
+
+.filter {
+  display: flex;
+  gap: 10px;
+
+  &Button {
+    position: relative;
+
+    transition: color 300ms;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      translate: -50%;
+      height: 2px;
+      width: 0;
+      background-color: var(--black);
+
+      transition:
+        width 300ms,
+        background-color 300ms;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+
+    &Active {
+      color: var(--orange-200);
+
+      &::after {
+        width: 100%;
+        background-color: var(--orange-200);
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+.todo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  transition: box-shadow 300ms;
+
+  &:has(.todoToggle:checked) {
+    box-shadow: 4px 4px 8px 0px var(--green-100);
+  }
+
+  &:has(.todoToggle:checked) .todoLabel {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  &:has(.todoInput) {
+    box-shadow: 4px 4px 12px 0px var(--orange-200);
+  }
+
+  &Toggle {
+    appearance: none;
+    position: relative;
+    width: 30px;
+    height: 30px;
+
+    border: 1px solid var(--black);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 300ms;
+
+    &:hover {
+      border-color: var(--green-300);
+      background-color: var(--green-300);
+    }
+
+    &:checked {
+      border-color: var(--green-100);
+      background-color: var(--green-100);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 20%;
+
+      background: url(/check-mark.svg) no-repeat center;
+      filter: brightness(0) saturate(100%) invert(98%) sepia(63%) saturate(70%)
+        hue-rotate(274deg) brightness(119%) contrast(100%);
+      background-size: contain;
+    }
+  }
+
+  &Label {
+    flex: 1;
+    padding-block: 10px;
+  }
+
+  &Input {
+    flex: 1;
+    min-height: 50px;
+    margin-left: 35px;
+    padding-block: 10px;
+    padding-left: 5px;
+  }
+
+  &Delete {
+    appearance: none;
+    position: relative;
+    width: 30px;
+    height: 30px;
+
+    cursor: pointer;
+    visibility: hidden;
+
+    &:hover::after {
+      opacity: 1;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 10%;
+
+      background: url(/close.svg) no-repeat center;
+      background-size: contain;
+      opacity: 0.7;
+    }
+  }
+
+  &:hover .todoDelete {
+    visibility: visible;
+  }
+}
