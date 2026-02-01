@@ -11,11 +11,7 @@ import { useAppDispatch } from "@/lib/hooks";
 
 import styles from "./Todo.module.scss";
 
-interface TodoItemProps {
-  todo: Todo;
-}
-
-export function TodoItem({ todo }: TodoItemProps) {
+export function TodoItem({ todo }: { todo: Todo }) {
   const dispatch = useAppDispatch();
   const [editing, setEditing] = useState(false);
   const [todoText, setTodoText] = useState(todo.text);
