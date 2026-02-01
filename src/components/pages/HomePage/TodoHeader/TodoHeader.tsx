@@ -11,12 +11,12 @@ export default function TodoHeader() {
   const [text, setText] = useState("");
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") {
-      const textTrim = text.trim();
-      if (!textTrim) return;
-      dispatch(addTodo(textTrim));
-      setText("");
-    }
+    if (event.key !== "Enter") return;
+
+    const textTrim = text.trim();
+    if (!textTrim) return;
+    dispatch(addTodo(textTrim));
+    setText("");
   };
 
   return (
