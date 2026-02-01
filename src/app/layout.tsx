@@ -10,7 +10,8 @@ import StoreProvider from "./StoreProvider";
 
 const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${roboto.className}`}>
+      <body className={roboto.className}>
         <Header />
         <StoreProvider>{children}</StoreProvider>
         <Footer />
