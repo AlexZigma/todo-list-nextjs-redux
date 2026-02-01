@@ -1,15 +1,22 @@
-import { Todo } from "@/lib/consts/todo";
+import { useMemo } from "react";
+
+import { useAppSelector } from "@/lib/hooks";
+import { filterTodos } from "@/lib/utils";
 
 import { TodoItem } from "./TodoItem";
 
-interface TodoListProps {
-  todos: Todo[];
-}
+export default function TodoList() {
+  const todos = useAppSelector((state) => state.todo.todos);
+  const filter = useAppSelector((state) => state.todo.filter);
 
-export default function TodoList({ todos }: TodoListProps) {
+  const filteredTodos = useMemo(
+    () => filterTodos(todos, filter),
+    [todos, filter],
+  );
+
   return (
     <ul>
-      {todos.map((todo) => (
+      {filteredTodos.map((todo) => (
         <li key={todo.id}>
           <TodoItem todo={todo} />
         </li>
