@@ -10,6 +10,7 @@ import {
 import { useAppDispatch } from "@/lib/hooks";
 
 import styles from "./Todo.module.scss";
+import TextAreaAutoHeight from "./TextAreaAutoHeight";
 
 export function TodoItem({ todo }: { todo: Todo }) {
   const dispatch = useAppDispatch();
@@ -31,9 +32,9 @@ export function TodoItem({ todo }: { todo: Todo }) {
     setEditing(false);
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     const key = event.key;
-    if (key === "Enter") {
+    if (key === "Enter" && !event.shiftKey) {
       handleEdit();
       setEditing(false);
     } else if (key === "Escape") {
@@ -44,26 +45,15 @@ export function TodoItem({ todo }: { todo: Todo }) {
 
   return (
     <Card className={styles.todo}>
-      {!editing && (
-        <input
-          className={styles.todoToggle}
-          id={todo.id}
-          type="checkbox"
-          checked={todo.checked}
-          onChange={() => dispatch(toggleTodo(todo.id))}
-        />
-      )}
-      {editing ? (
-        <input
-          className={styles.todoInput}
-          value={todoText}
-          onChange={(event) => setTodoText(event.target.value)}
-          onBlur={handleBlur}
-          onKeyDown={handleKeyDown}
-          autoFocus
-        ></input>
-      ) : (
+      {!editing ? (
         <>
+          <input
+            className={styles.todoToggle}
+            id={todo.id}
+            type="checkbox"
+            checked={todo.checked}
+            onChange={() => dispatch(toggleTodo(todo.id))}
+          />
           <span
             className={styles.todoLabel}
             onDoubleClick={() => {
@@ -78,6 +68,15 @@ export function TodoItem({ todo }: { todo: Todo }) {
             onClick={() => dispatch(deleteTodo(todo.id))}
           ></button>
         </>
+      ) : (
+        <TextAreaAutoHeight
+          id="textarea"
+          value={todoText}
+          onChange={(event) => setTodoText(event.target.value)}
+          onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
+          autoFocus
+        />
       )}
     </Card>
   );
