@@ -1,6 +1,5 @@
 .todo {
   display: flex;
-  align-items: center;
   gap: 10px;
   margin-top: 10px;
   transition: box-shadow 300ms;
@@ -23,6 +22,7 @@
     position: relative;
     width: 30px;
     height: 30px;
+    margin-top: 10px;
 
     border: 1px solid var(--black);
     border-radius: 50%;
@@ -30,13 +30,13 @@
     transition: 300ms;
 
     &:hover {
-      border-color: var(--green-300);
-      background-color: var(--green-300);
+      border-color: var(--green-100);
+      background-color: var(--green-100);
     }
 
     &:checked {
-      border-color: var(--green-100);
-      background-color: var(--green-100);
+      border-color: var(--green-300);
+      background-color: var(--green-300);
     }
 
     &::after {
@@ -53,15 +53,26 @@
 
   &Label {
     flex: 1;
-    padding-block: 10px;
+    padding-block: 15px;
+    word-break: break-word;
+    white-space: pre-wrap;
   }
 
   &Input {
     flex: 1;
     min-height: 50px;
     margin-left: 35px;
-    padding-block: 10px;
+    margin-right: 40px;
+    padding-block: 15px;
     padding-left: 5px;
+
+    overflow-y: hidden;
+    resize: none;
+    border: none;
+
+    &:focus {
+      outline: none;
+    }
   }
 
   &Delete {
@@ -69,6 +80,7 @@
     position: relative;
     width: 30px;
     height: 30px;
+    margin-top: 10px;
 
     cursor: pointer;
     visibility: hidden;
