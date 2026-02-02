@@ -13,9 +13,9 @@ export default function TodoHeader() {
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== "Enter") return;
 
-    const textTrim = text.trim();
-    if (!textTrim) return;
-    dispatch(addTodo(textTrim));
+    const trimmedText = text.trim();
+    if (!trimmedText) return;
+    dispatch(addTodo(trimmedText));
     setText("");
   };
 
