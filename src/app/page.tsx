@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import TodoHeader from "@/components/pages/HomePage/TodoHeader/TodoHeader";
 import TodoList from "@/components/pages/HomePage/TodoList/TodoList";
 import ToolBar from "@/components/pages/HomePage/ToolBar/ToolBar";
+import { initializeTodos } from "@/lib/features/todos/todosSlice";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { loadTodosFromLocalStorage } from "@/lib/utils";
 
@@ -13,7 +14,8 @@ export default function Home() {
   const todos = useAppSelector((state) => state.todo.todos);
 
   useEffect(() => {
-    loadTodosFromLocalStorage();
+    const loadedtodos = loadTodosFromLocalStorage();
+    dispatch(initializeTodos(loadedtodos));
   }, [dispatch]);
 
   return (
