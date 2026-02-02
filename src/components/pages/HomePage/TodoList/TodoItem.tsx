@@ -9,8 +9,8 @@ import {
 } from "@/lib/features/todos/todosSlice";
 import { useAppDispatch } from "@/lib/hooks";
 
-import styles from "./Todo.module.scss";
 import TextAreaAutoHeight from "./TextAreaAutoHeight";
+import styles from "./Todo.module.scss";
 
 export function TodoItem({ todo }: { todo: Todo }) {
   const dispatch = useAppDispatch();
@@ -66,7 +66,7 @@ export function TodoItem({ todo }: { todo: Todo }) {
             type="button"
             className={styles.todoDelete}
             onClick={() => dispatch(deleteTodo(todo.id))}
-          ></button>
+          />
         </>
       ) : (
         <TextAreaAutoHeight

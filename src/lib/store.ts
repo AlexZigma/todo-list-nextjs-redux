@@ -16,7 +16,6 @@ startAppListening({
   effect: (action, listenerApi) => {
     const state = listenerApi.getState();
     saveTodosToLocalStorage(state.todo.todos);
-    console.log("saved to local storage");
   },
 });
 
