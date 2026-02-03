@@ -28,7 +28,7 @@ export default function TodoHeader() {
         id="toggleAll"
         className={clsx(
           styles.todoHeaderToggle,
-          todosCount === 0 && styles.todoHeaderToggleHidden,
+          todosCount === 0 && 'hidden',
         )}
         onChange={() => dispatch(toggleAll())}
       />
