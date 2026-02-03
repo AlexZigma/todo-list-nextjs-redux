@@ -1,3 +1,5 @@
+import clsx from "clsx";
+
 import Card from "@/components/commons/Card/Card";
 import { filters } from "@/lib/consts/filters";
 import { clearCompleted, switchFilter } from "@/lib/features/todos/todosSlice";
@@ -27,17 +29,18 @@ export default function ToolBar() {
         {makePluralCount(activeTodosCount)}
       </span>
 
-      {completedTodosCount > 0 && (
-        <button
-          className={styles.toolbarButton}
-          type="button"
-          onClick={() => {
-            dispatch(clearCompleted());
-          }}
-        >
-          Clear completed
-        </button>
-      )}
+      <button
+        className={clsx(
+          styles.toolbarButton,
+          completedTodosCount === 0 && "hidden",
+        )}
+        type="button"
+        onClick={() => {
+          dispatch(clearCompleted());
+        }}
+      >
+        Clear completed
+      </button>
     </Card>
   );
 }
