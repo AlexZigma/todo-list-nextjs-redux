@@ -17,7 +17,7 @@ export default function TodoHeader() {
 
     const trimmedText = text.trim();
     if (!trimmedText) return;
-    dispatch(addTodo(trimmedText));
+    dispatch(addTodo({ id: nanoid(), text: trimmedText }));
     setText("");
   };
 
