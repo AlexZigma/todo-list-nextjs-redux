@@ -1,17 +1,18 @@
+import { nanoid } from "@reduxjs/toolkit";
 import clsx from "clsx";
 import { KeyboardEvent, useState } from "react";
 
 import Card from "@/components/commons/Card/Card";
 import { addTodo, toggleAll } from "@/lib/features/todos/todosSlice";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { selectHasTodos } from "@/lib/selectors";
 
 import styles from "./todoHeader.module.scss";
 
 export default function TodoHeader() {
   const dispatch = useAppDispatch();
+  const hasTodos = useAppSelector(selectHasTodos);
   const [text, setText] = useState("");
-  const todosCount = useAppSelector((state) => state.todo.todos.length);
-
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== "Enter") return;
 
@@ -26,10 +27,7 @@ export default function TodoHeader() {
       <input
         type="checkbox"
         id="toggleAll"
-        className={clsx(
-          styles.todoHeaderToggle,
-          todosCount === 0 && 'hidden',
-        )}
+        className={clsx(styles.todoHeaderToggle, !hasTodos && "hidden")}
         onChange={() => dispatch(toggleAll())}
       />
       <input

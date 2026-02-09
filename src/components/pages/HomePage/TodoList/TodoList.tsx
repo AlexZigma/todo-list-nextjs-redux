@@ -1,18 +1,10 @@
-import { useMemo } from "react";
-
 import { useAppSelector } from "@/lib/hooks";
-import { filterTodos } from "@/lib/utils";
+import { selectFilteredTodos } from "@/lib/selectors";
 
-import { TodoItem } from "./TodoItem";
+import TodoItem from "./TodoItem";
 
 export default function TodoList() {
-  const todos = useAppSelector((state) => state.todo.todos);
-  const filter = useAppSelector((state) => state.todo.filter);
-
-  const filteredTodos = useMemo(
-    () => filterTodos(todos, filter),
-    [todos, filter],
-  );
+  const filteredTodos = useAppSelector(selectFilteredTodos);
 
   return (
     <ul>
