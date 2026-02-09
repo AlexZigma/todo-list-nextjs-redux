@@ -12,7 +12,7 @@ import { useAppDispatch } from "@/lib/hooks";
 import TextAreaAutoHeight from "./TextAreaAutoHeight";
 import styles from "./Todo.module.scss";
 
-export function TodoItem({ todo }: { todo: Todo }) {
+export default function TodoItem({ todo }: { todo: Todo }) {
   const dispatch = useAppDispatch();
   const [editing, setEditing] = useState(false);
   const [todoText, setTodoText] = useState(todo.text);
