@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
 
 import { TodoFilter } from "@/lib/consts/filters";
 import { Todo, todosInitialState } from "@/lib/consts/todo";
@@ -7,12 +7,15 @@ export const todosSlice = createSlice({
   name: "todos",
   initialState: todosInitialState,
   reducers: {
-    addTodo: (state, action: PayloadAction<{ id: string; text: string }>) => {
-      state.todos.push({
-        id: action.payload.id,
-        text: action.payload.text,
-        checked: false,
-      });
+    addTodo: {
+      reducer(state, action: PayloadAction<Todo>) {
+        state.todos.push(action.payload);
+      },
+      prepare(text: string) {
+        return {
+          payload: { id: nanoid(), text, checked: false },
+        };
+      },
     },
     deleteTodo: (state, action: PayloadAction<string>) => {
       state.todos = state.todos.filter((item) => item.id !== action.payload);
