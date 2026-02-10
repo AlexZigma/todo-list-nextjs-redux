@@ -3,6 +3,8 @@ import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
 import { TodoFilter } from "@/lib/consts/filters";
 import { Todo, todosInitialState } from "@/lib/consts/todo";
 
+type EditTodo = Pick<Todo, "id" | "text">;
+
 export const todosSlice = createSlice({
   name: "todos",
   initialState: todosInitialState,
@@ -20,7 +22,7 @@ export const todosSlice = createSlice({
     deleteTodo: (state, action: PayloadAction<string>) => {
       state.todos = state.todos.filter((item) => item.id !== action.payload);
     },
-    editTodo: (state, action: PayloadAction<{ id: string; text: string }>) => {
+    editTodo: (state, action: PayloadAction<EditTodo>) => {
       const todo = state.todos.find((todo) => todo.id === action.payload.id);
       if (todo) {
         todo.text = action.payload.text;
