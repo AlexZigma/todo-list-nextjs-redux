@@ -1,4 +1,3 @@
-import { nanoid } from "@reduxjs/toolkit";
 import clsx from "clsx";
 import { KeyboardEvent, useRef } from "react";
 
@@ -19,7 +18,7 @@ export default function TodoHeader() {
 
     const trimmedText = inputRef.current!.value.trim();
     if (!trimmedText) return;
-    dispatch(addTodo({ id: nanoid(), text: trimmedText }));
+    dispatch(addTodo(trimmedText));
     inputRef.current!.value = "";
   };
 
