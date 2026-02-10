@@ -1,9 +1,7 @@
-import { createSelector, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { TodoFilter } from "@/lib/consts/filters";
 import { Todo, todosInitialState } from "@/lib/consts/todo";
-import { RootState } from "@/lib/store";
-import { filterTodos } from "@/lib/utils";
 
 export const todosSlice = createSlice({
   name: "todos",
