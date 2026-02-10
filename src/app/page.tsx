@@ -21,12 +21,8 @@ export default function Home() {
   return (
     <main className="container">
       <TodoHeader />
-      {todos.length > 0 && (
-        <>
-          <ToolBar />
-          <TodoList />
-        </>
-      )}
+      {hasTodos && <ToolBar />}
+      {hasTodos && <TodoList />}
     </main>
   );
 }
