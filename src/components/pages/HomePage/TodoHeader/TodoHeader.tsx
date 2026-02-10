@@ -1,6 +1,6 @@
 import { nanoid } from "@reduxjs/toolkit";
 import clsx from "clsx";
-import { KeyboardEvent, useState } from "react";
+import { KeyboardEvent, useRef } from "react";
 
 import Card from "@/components/commons/Card/Card";
 import { addTodo, toggleAll } from "@/lib/features/todos/todosSlice";
@@ -12,14 +12,15 @@ import styles from "./todoHeader.module.scss";
 export default function TodoHeader() {
   const dispatch = useAppDispatch();
   const hasTodos = useAppSelector(selectHasTodos);
-  const [text, setText] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== "Enter") return;
 
-    const trimmedText = text.trim();
+    const trimmedText = inputRef.current!.value.trim();
     if (!trimmedText) return;
     dispatch(addTodo({ id: nanoid(), text: trimmedText }));
-    setText("");
+    inputRef.current!.value = "";
   };
 
   return (
@@ -34,8 +35,7 @@ export default function TodoHeader() {
         className={styles.todoHeaderInput}
         type="text"
         placeholder="I need to do..."
-        value={text}
-        onChange={(event) => setText(event.target.value)}
+        ref={inputRef}
         onKeyDown={handleKeyDown}
       />
     </Card>
