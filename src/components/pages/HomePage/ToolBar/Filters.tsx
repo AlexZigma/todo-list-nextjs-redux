@@ -1,20 +1,24 @@
 import clsx from "clsx";
 import { memo } from "react";
 
-import { filters } from "@/lib/consts/filters";
-import { switchFilter } from "@/lib/features/todos/todosSlice";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks";
-import { selectFilter } from "@/lib/selectors";
+import { TodoFilter, TodoFilterOption } from "@/lib/consts/filters";
 
 import styles from "./toolbar.module.scss";
 
-export default memo(function Filters() {
-  const dispatch = useAppDispatch();
-  const activeFilter = useAppSelector(selectFilter);
+interface FilterProps {
+  allFilters: TodoFilterOption[];
+  activeFilter: TodoFilter;
+  onChange: (filterId: TodoFilter) => void;
+}
 
+export default memo(function Filters({
+  allFilters,
+  activeFilter,
+  onChange,
+}: FilterProps) {
   return (
     <ul className={clsx(styles.filter, styles.toolbarFilter)}>
-      {filters.map((item) => (
+      {allFilters.map((item) => (
         <li key={item.id}>
           <button
             type="button"
@@ -22,7 +26,7 @@ export default memo(function Filters() {
               styles.filterButton,
               activeFilter === item.id && styles.filterButtonActive,
             )}
-            onClick={() => dispatch(switchFilter(item.id))}
+            onClick={() => onChange(item.id)}
           >
             {item.label}
           </button>
