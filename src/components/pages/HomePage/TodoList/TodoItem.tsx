@@ -1,4 +1,4 @@
-import { KeyboardEvent, useState } from "react";
+import { ChangeEvent, KeyboardEvent, memo, useCallback, useState } from "react";
 
 import Card from "@/components/commons/Card/Card";
 import { Todo } from "@/lib/consts/todo";
@@ -12,72 +12,84 @@ import { useAppDispatch } from "@/lib/hooks";
 import TextAreaAutoHeight from "./TextAreaAutoHeight";
 import styles from "./Todo.module.scss";
 
-export default function TodoItem({ todo }: { todo: Todo }) {
+export default memo(function TodoItem({
+  id: todoId,
+  text: todoText,
+  checked: todoChecked,
+}: Todo) {
   const dispatch = useAppDispatch();
   const [editing, setEditing] = useState(false);
-  const [todoText, setTodoText] = useState(todo.text);
+  const [todoEditingText, setTodoEditingText] = useState(todoText);
 
-  const handleEdit = () => {
-    const trimmedText = todoText.trim();
-    setTodoText(trimmedText);
+  const handleEdit = useCallback(() => {
+    const trimmedText = todoEditingText.trim();
     if (trimmedText) {
-      dispatch(editTodo({ id: todo.id, text: trimmedText }));
+      dispatch(editTodo({ id: todoId, text: trimmedText }));
     } else {
-      dispatch(deleteTodo(todo.id));
+      dispatch(deleteTodo(todoId));
     }
-  };
+  }, [dispatch, todoEditingText, todoId]);
 
-  const handleBlur = () => {
+  const handleTextAreaBlur = useCallback(() => {
     handleEdit();
     setEditing(false);
-  };
+  }, [handleEdit]);
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    const key = event.key;
-    if (key === "Enter" && !event.shiftKey) {
-      handleEdit();
-      setEditing(false);
-    } else if (key === "Escape") {
-      setTodoText(todo.text);
-      setEditing(false);
-    }
-  };
+  const handleTextAreaKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLTextAreaElement>) => {
+      const key = event.key;
+      if (key === "Enter" && !event.shiftKey) {
+        handleEdit();
+        setEditing(false);
+      } else if (key === "Escape") {
+        setTodoEditingText(todoText);
+        setEditing(false);
+      }
+    },
+    [handleEdit, todoText],
+  );
+
+  const handleTextAreaChange = useCallback(
+    (event: ChangeEvent<HTMLTextAreaElement>) =>
+      setTodoEditingText(event.target.value),
+    [],
+  );
 
   return (
-    <Card className={styles.todo}>
-      {!editing ? (
-        <>
-          <input
-            className={styles.todoToggle}
-            id={todo.id}
-            type="checkbox"
-            checked={todo.checked}
-            onChange={() => dispatch(toggleTodo(todo.id))}
+    <li>
+      <Card className={styles.todo}>
+        {!editing ? (
+          <>
+            <input
+              className={styles.todoToggle}
+              id={todoId}
+              type="checkbox"
+              checked={todoChecked}
+              onChange={() => dispatch(toggleTodo(todoId))}
+            />
+            <span
+              className={styles.todoLabel}
+              onDoubleClick={() => setEditing(true)}
+            >
+              {todoText}
+            </span>
+            <button
+              type="button"
+              className={styles.todoDelete}
+              onClick={() => dispatch(deleteTodo(todoId))}
+            />
+          </>
+        ) : (
+          <TextAreaAutoHeight
+            id="textarea"
+            value={todoEditingText}
+            onChange={handleTextAreaChange}
+            onBlur={handleTextAreaBlur}
+            onKeyDown={handleTextAreaKeyDown}
+            autoFocus
           />
-          <span
-            className={styles.todoLabel}
-            onDoubleClick={() => {
-              setEditing(true);
-            }}
-          >
-            {todo.text}
-          </span>
-          <button
-            type="button"
-            className={styles.todoDelete}
-            onClick={() => dispatch(deleteTodo(todo.id))}
-          />
-        </>
-      ) : (
-        <TextAreaAutoHeight
-          id="textarea"
-          value={todoText}
-          onChange={(event) => setTodoText(event.target.value)}
-          onBlur={handleBlur}
-          onKeyDown={handleKeyDown}
-          autoFocus
-        />
-      )}
-    </Card>
+        )}
+      </Card>
+    </li>
   );
-}
+});
