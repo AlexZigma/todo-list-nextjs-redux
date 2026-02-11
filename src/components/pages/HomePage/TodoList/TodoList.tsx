@@ -5,13 +5,10 @@ import TodoItem from "./TodoItem";
 
 export default function TodoList() {
   const filteredTodos = useAppSelector(selectFilteredTodos);
-
   return (
     <ul>
-      {filteredTodos.map((todo) => (
-        <li key={todo.id}>
-          <TodoItem todo={todo} />
-        </li>
+      {filteredTodos.map(({ id, text, checked }) => (
+        <TodoItem id={id} text={text} checked={checked} key={id} />
       ))}
     </ul>
   );
