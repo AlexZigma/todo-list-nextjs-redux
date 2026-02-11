@@ -1,7 +1,7 @@
-import { TextareaHTMLAttributes, useLayoutEffect, useRef } from "react";
+import { memo, TextareaHTMLAttributes, useLayoutEffect, useRef } from "react";
 
 import styles from "./Todo.module.scss";
-export default function TextAreaAutoHeight({
+export default memo(function TextAreaAutoHeight({
   value,
   ...rest
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -17,4 +17,4 @@ export default function TextAreaAutoHeight({
   return (
     <textarea ref={ref} className={styles.todoInput} value={value} {...rest} />
   );
-}
+});
